@@ -1,0 +1,15 @@
+[package]
+name = "automotive-dashboard"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "=1.5.3", features = [] }
+
+[dependencies]
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "=1.7.1", features = [] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

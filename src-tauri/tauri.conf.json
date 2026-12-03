@@ -1,0 +1,21 @@
+{
+  "build": {
+    "devPath": "../ui",
+    "distDir": "../ui",
+    "withGlobalTauri": true
+  },
+  "package": { "productName": "Automotive Dashboard", "version": "0.1.0" },
+  "tauri": {
+    "allowlist": { "all": false },
+    "bundle": { "active": true, "identifier": "com.moonkop.automotive-dashboard", "icon": ["icons/icon.png", "icons/icon.icns"] },
+    "security": { "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost" },
+    "windows": [{
+      "title": "Automotive Dashboard",
+      "width": 1240,
+      "height": 900,
+      "minWidth": 750,
+      "minHeight": 650,
+      "resizable": true
+    }]
+  }
+}

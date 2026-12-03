@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automotive Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Automotive<small>DASHBOARD</small></span></div>
+      <nav aria-label="仪表导航">
+        <button type="button" class="nav-link active" data-section="dashboard"><span aria-hidden="true">▦</span> 实时仪表</button>
+        <button type="button" class="nav-link" data-section="trends"><span aria-hidden="true">⌁</span> 趋势分析</button>
+        <button type="button" class="nav-link" data-section="chassis"><span aria-hidden="true">⊞</span> 底盘数据</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span>诊断接口</span>
+        <strong>CANable 2.0</strong>
+        <small>ISO 15765-4 · 250 / 500 kbit/s</small>
+      </div>
+    </aside>
+    <main id="main">
+      <header class="topbar">
+        <div class="vehicle"><span class="vehicle-dot"></span><span id="vehicle-profile">通用 OBD-II</span> <span class="top-separator"></span><span class="secondary">OBD-II / UDS</span></div>
+        <div class="top-actions">
+          <button type="button" id="mode" class="subtle-button">演示模式</button>
+          <button type="button" id="connection" class="connection" aria-expanded="false" aria-controls="connections"><span class="status-dot"></span><span id="status">未连接</span><span aria-hidden="true" class="chevron">⌄</span></button>
+        </div>
+        <section class="connection-panel" id="connections" hidden aria-label="连接设置">
+          <div class="panel-heading"><h2>适配器连接</h2><button id="close-connections" type="button" class="icon-button" aria-label="关闭连接设置">×</button></div>
+          <label for="ports">USB 串口</label>
+          <select id="ports"></select>
+          <label for="profile">车辆配置</label>
+          <select id="profile">
+            <option value="generic">通用 OBD-II</option>
+            <option value="audi_a5">Audi A5 扩展</option>
+          </select>
+          <p id="connection-message" role="status"></p>
+          <div class="panel-actions"><button id="refresh" type="button" class="subtle-button">刷新串口</button><button id="toggle-link" type="button" class="primary-button">连接车辆</button></div>
+        </section>
+      </header>
+
+      <section class="intro" id="dashboard">
+        <h1>实时仪表盘</h1>
+        <div class="update-note"><span class="update-dot"></span><span id="updated">等待数据</span></div>
+      </section>
+
+      <div id="notice" class="notice" role="status" hidden></div>
+
+      <div class="hero">
+        <section class="card gauges" aria-label="转速和车速">
+          <div class="card-heading"><h2>行驶仪表</h2><span class="quiet-tag">动力系统</span></div>
+          <div class="gauge-grid">
+            <div class="gauge">
+              <canvas id="rpm-gauge" aria-hidden="true"></canvas>
+              <div class="gauge-readout"><span id="gauge-rpm" class="gauge-number">—</span><span class="gauge-unit">RPM</span></div>
+              <span class="gauge-label">发动机转速</span>
+            </div>
+            <div class="gauge">
+              <canvas id="speed-gauge" aria-hidden="true"></canvas>
+              <div class="gauge-readout"><span id="gauge-speed" class="gauge-number">—</span><span class="gauge-unit">km/h</span></div>
+              <span class="gauge-label">车辆速度</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card quick" aria-label="运行状态">
+          <div class="card-heading"><h2>运行状态</h2></div>
+          <div id="quick-list"></div>
+        </section>
+      </div>
+
+      <section class="section-block" aria-labelledby="sensor-heading">
+        <div class="section-heading"><h2 id="sensor-heading">传感器概览</h2><span>发动机 / 电气</span></div>
+        <div class="metric-grid" id="metrics"></div>
+      </section>
+
+      <section class="card trend section-block" id="trends">
+        <div class="card-heading trend-heading">
+          <div><h2>实时趋势</h2><p>最近 60 秒</p></div>
+          <div class="tabs" id="trend-tabs" role="group" aria-label="切换曲线"></div>
+        </div>
+        <div class="chart"><canvas id="trend-chart" role="img" aria-label="最近 60 秒传感器趋势"></canvas><span id="chart-empty" class="chart-empty">等待采样</span></div>
+        <div class="trend-legend"><span class="legend-dot"></span><span id="trend-label">发动机转速</span><strong id="trend-value">—</strong></div>
+      </section>
+
+      <section class="section-block" id="chassis" aria-labelledby="chassis-heading">
+        <div class="section-heading"><h2 id="chassis-heading">底盘数据</h2><span>变速箱 / 制动控制单元</span></div>
+        <div class="metric-grid chassis-grid" id="chassis-metrics"></div>
+      </section>
+
+      <footer><span>Automotive Dashboard</span><span>只读诊断 · 本地采集</span></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/src-tauri/target/
+/.DS_Store
+/audi-a5-obd-*.json
+/audi-a5-uds-*.json
